@@ -1,6 +1,6 @@
 # Astir
 
-Astir is a to-do app from Stone Dragon Media built around a daily list that resets every day. Habits clear their checkmarks each morning, one-off tasks for today sit beside them, and anything unfinished rolls into tomorrow, tagged with how long it's been waiting. Named lists hold everything else and never reset.
+Astir is a to-do app from Stone Dragon Media built around a daily list that resets every day. Repeating tasks clear their checkmarks each morning, one-off tasks for today sit beside them, and anything unfinished can roll into tomorrow, tagged with how long it's been waiting. Named lists hold everything else and never reset.
 
 Astir runs in the browser and as a Windows app. Both work offline and sync through a Cloudflare Worker with a D1 database. Mac, Linux, iOS and Android are planned from the same codebase.
 
@@ -8,12 +8,13 @@ This README owns what Astir is and how to set it up and use it. [AGENTS.md](AGEN
 
 ## Status
 
-Early. Web accounts support sign-up, email verification, sign-in, password reset and sign-out. The server stores lists, items, versioned recurring schedules, completions, reminder dismissals and the account's day settings behind an authenticated [sync API](docs/sync-api.md). The web Today view runs offline-first on the client sync engine, loads with no connection after the first visit, resets at your day-start hour and rolls unfinished tasks over. Named lists hold tasks with notes, due dates and subtasks, and tasks that are due show in Today. History shows what you did on any past day. Reminders pop up as notifications while a tab is open. Settings manages the day boundary, signed-in devices, a JSON export and account deletion. A Windows app (Tauri 2) runs the same UI offline over SQLite and signs in through the browser; it lives in the tray with an optional start at login and a taskbar count. A global shortcut (Ctrl+Alt+Space by default) opens a quick-add box from any app. Reminders arrive as Windows notifications, including while the app is in the tray, and one missed while Astir wasn't running shows once on the next launch that day. It installs per user from GitHub Releases and updates itself. The v1 design is settled in the [spec](docs/specs/2026-11-16-astir-v1.md) and split into [issues #1 to #15](https://github.com/jmusick/astir/issues) in build order.
+Early. Web accounts support sign-up, email verification, sign-in, password reset and sign-out. The server stores lists, items, versioned recurring schedules, completions, reminder dismissals and the account's day settings behind an authenticated [sync API](docs/sync-api.md). The web Today view runs offline-first on the client sync engine, loads with no connection after the first visit, resets at your day-start hour and rolls unfinished tasks over. Named lists hold tasks with notes, due dates and subtasks, and tasks that are due show in Today. History shows what you did on any past day. Reminders pop up as notifications while a tab is open. Settings manages the day boundary, signed-in devices, a JSON export and account deletion. A Windows app (Tauri 2) runs the same UI offline over SQLite and signs in through the browser; it lives in the tray with an optional start at login and a taskbar count. A global shortcut (Ctrl+Alt+Space by default) opens a quick-add box from any app. Reminders arrive as Windows notifications, including while the app is in the tray, and one missed while Astir wasn't running shows once on the next launch that day. It installs per user from GitHub Releases and updates itself. The v1 design is settled in the [spec](docs/specs/2026-11-16-astir-v1.md) and split into [issues #1 to #15](https://github.com/jmusick/astir/issues) in build order. Since then, Today has become one list you order by dragging, any daily task can repeat and choose whether a missed day drops off or rolls over, repeating tasks can have daily checklists, and a bucket lets a repeating task cycle through a set of items, all from the [ordering, repeats and buckets spec](docs/specs/2026-11-17-task-ordering-repeats-buckets.md).
 
-## Planned for v1
+## Features
 
-- **Daily list:** recurring habits (every day or chosen weekdays) plus today-only tasks, a progress ring, and a reset at your own day-start hour in your time zone
-- **Rollover:** unfinished today-only tasks move to the next day with a "2nd day", "3rd day" tag
+- **Daily list:** tasks that repeat (every day or chosen weekdays) and today-only tasks in one list you order by dragging, a progress ring, and a reset at your own day-start hour in your time zone
+- **Rollover:** choose for each task whether a missed day drops off or rolls to the next day with a "2nd day", "3rd day" tag
+- **Buckets:** a repeating task can cycle through a set of items, picking the ones that have gone longest without being done
 - **Named lists:** any number of them, with notes, due dates, reminders and one level of subtasks. Tasks due today also show in Today
 - **History:** look back at what you did on any past day
 - **Offline everywhere:** the web view and the Windows app keep working without a connection and sync when it returns

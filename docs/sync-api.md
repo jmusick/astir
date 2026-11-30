@@ -1,10 +1,10 @@
 # Sync API
 
-The server half of #3. The client half is `src/sync/` (#4): `engine.ts` follows this contract, and the web Today view uses it through IndexedDB. Apply migrations with `npm run db:migrate:local` before testing locally. No production migration or deployment is part of this change.
+The server half of #3. The client half is `src/sync/` (#4): `engine.ts` follows this contract, over IndexedDB in the browser and SQLite in the Windows app. Apply migrations with `npm run db:migrate:local` before testing locally.
 
 ## Authentication
 
-Every endpoint requires the existing, verified browser session cookie and `X-Astir-Client: web`. POST also requires a trusted `Origin`. The server checks the session's expiry, revocation and account token version on every request. Native device tokens are deferred to #11. Ownership comes only from the session; payloads cannot set an owner or read another account's records. Responses have the API's security headers and `Cache-Control: no-store`.
+Every endpoint requires the existing, verified browser session cookie and `X-Astir-Client: web`. POST also requires a trusted `Origin`. The server checks the session's expiry, revocation and account token version on every request. The Windows app instead sends `X-Astir-Client: app` and `Authorization: Bearer <device token>` (#11), with no `Origin` check; the token's `device_tokens` row is checked the same way. Ownership comes only from the session; payloads cannot set an owner or read another account's records. Responses have the API's security headers and `Cache-Control: no-store`.
 
 ## Push
 
