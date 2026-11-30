@@ -217,6 +217,9 @@ export default function TodayScreen({ account, onSignedOut }: { account: Account
                     onRename={(title) => save(renamed(entry.item, title))}
                     onDelete={() => save(removed(entry.item, snapshot!.records))} />} />
               : <p className="empty">{view.isNew ? 'Add a task below. It can be just for today, or repeat every day or on the days you choose.' : 'Nothing planned for today.'}</p>}
+          </section>
+          {/* Its own panel, so an open task at the end of the list never reads as part of it. */}
+          <section className="panel add-panel" aria-label="Add a task">
             <AddTodayForm key={day} day={day} first={view.isNew} onAdd={(title, weekdays, missed) => {
               const id = crypto.randomUUID();
               const place = todayBottom(snapshot!.records, Date.now());

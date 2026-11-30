@@ -91,6 +91,8 @@ nav.views .form-error { margin-top: .5rem; }
 .panel.tasks { background: var(--task-tint); }
 .panel.due { background: var(--due-tint); }
 .panel.day-list { background: var(--task-tint); max-width: 56rem; }
+/* Today's add box is its own panel, apart from whichever task is open at the end of the list. */
+.panel.add-panel { background: var(--habit-tint); max-width: 56rem; margin-top: 1.5rem; }
 .panel.list { background: var(--list-tint); }
 .panel h2 { margin: 0 0 1rem; font-size: 1.25rem; color: var(--text); }
 .panel ul { list-style: none; margin: 0 0 .75rem; padding: 0; }
@@ -158,6 +160,9 @@ button.icon.danger, button.quiet.danger, button.danger { color: var(--on-danger)
 /* The panel's own add box sits apart from the list above it. */
 .add.add-task { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 2px solid var(--text); }
 .add.add-task > label { font-size: 1.125rem; font-weight: 800; }
+.add-panel .add.add-task { margin-top: 0; padding-top: 0; border-top: 0; }
+/* In a list, an open last task gets more room before the add box. */
+.panel.list ul:has(> .item.open:last-child) + .add.add-task { margin-top: 2.5rem; }
 .add-row { display: flex; gap: .5rem; min-width: 0; }
 .add-row input { flex: 1; min-width: 0; }
 .add-row button { padding: .5rem .875rem; }

@@ -7,6 +7,7 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 ### Changed
 
 - Ticking "Cycle through a bucket of items" now shows the Bucket section straight away, so you can add the items it cycles through without saving first.
+- On Today, the New task box now sits in its own panel below the list, so it's never mistaken for part of a task you have open at the end of the list. In a list, an open last task gets more room before the add box.
 
 ## [0.15.0] - 2026-11-17
 
