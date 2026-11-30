@@ -4,6 +4,10 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Ticking "Cycle through a bucket of items" now shows the Bucket section straight away, so you can add the items it cycles through without saving first.
+
 ## [0.15.0] - 2026-11-17
 
 ### Changed

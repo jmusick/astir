@@ -43,6 +43,8 @@ export default function ItemDetails({ item, subtasks, subtaskDay = null, day, ti
   const upcoming = daily ? upcomingRepeat(records!, item, day) : null;
   const pool = daily ? livePool(records!, item.id) : null;
   const permission = useNotificationPermission();
+  // Whether the repeat draft has its bucket ticked, so the pool editor shows before Save.
+  const [bucketDraft, setBucketDraft] = useState(false);
   const [notes, setNotes] = useState(data.notes ?? '');
   const [notesError, setNotesError] = useState('');
   // Notes synced from another device replace the draft, unless the user is typing in it.
@@ -103,8 +105,8 @@ export default function ItemDetails({ item, subtasks, subtaskDay = null, day, ti
       : permission === 'unsupported' ? 'This browser can’t show notifications, so reminders can’t pop up here.'
       : 'Turn on notifications to have reminders pop up while Astir is open in a tab.'}</p>}
     {pickNotes?.notes && <p className="pick-notes"><strong>{pickNotes.name}:</strong> {pickNotes.notes}</p>}
-    {upcoming && <RepeatSettings key={JSON.stringify(upcoming)} item={item} upcoming={upcoming} day={day} save={save} />}
-    {pool && (upcoming!.perDay > 0 || pool.length > 0) && <PoolEditor item={item} pool={pool} day={day} save={save} />}
+    {upcoming && <RepeatSettings key={JSON.stringify(upcoming)} item={item} upcoming={upcoming} day={day} save={save} onBucketDraft={setBucketDraft} />}
+    {pool && (upcoming!.perDay > 0 || pool.length > 0 || bucketDraft) && <PoolEditor item={item} pool={pool} day={day} save={save} />}
     {subtasks && <div className="subtasks" aria-labelledby={`${id}-subtasks`}>
       <h3 id={`${id}-subtasks`}>Subtasks</h3>
       {subtasks.length > 0 && <Sortable items={subtasks} keyOf={(sub) => sub.item.id} labelOf={(sub) => sub.item.data!.title}
@@ -144,7 +146,11 @@ function AddSubtaskForm({ parentTitle, onAdd }: { parentTitle: string; onAdd: (t
  * A daily task's repeat and missed setting (D51, D52). Edits wait for Save, then apply from the next
  * reset; today's list stays as it is. Keyed by the saved setting, so a synced change resets the draft.
  */
-function RepeatSettings({ item, upcoming, day, save }: { item: SyncRecord<ItemData>; upcoming: RepeatSetting; day: string; save: (records: SyncRecord[]) => void }) {
+function RepeatSettings({ item, upcoming, day, save, onBucketDraft }: {
+  item: SyncRecord<ItemData>; upcoming: RepeatSetting; day: string; save: (records: SyncRecord[]) => void;
+  /** Told whether the draft has a bucket, including on mount, so the pool editor can show before Save. */
+  onBucketDraft: (on: boolean) => void;
+}) {
   const id = useId();
   const initial: Repeat = !upcoming.weekdays.length ? 'once' : upcoming.weekdays.length === 7 ? 'every-day' : 'chosen';
   const [repeat, setRepeat] = useState<Repeat>(initial);
@@ -157,6 +163,7 @@ function RepeatSettings({ item, upcoming, day, save }: { item: SyncRecord<ItemDa
   const wantPerDay = bucket && weekdays.length ? perDay : 0;
   const changed = weekdays.join() !== upcoming.weekdays.join() || missed !== upcoming.missed || wantPerDay !== upcoming.perDay;
   const fromToday = item.data!.kind === 'habit' && item.data!.createdDay === day && weekdays.length > 0;
+  useEffect(() => { onBucketDraft(bucket); }, [bucket, onBucketDraft]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -174,7 +181,7 @@ function RepeatSettings({ item, upcoming, day, save }: { item: SyncRecord<ItemDa
       {bucket && <label className="choice">How many a day
         <input type="number" min={1} max={PER_DAY_MAX} value={perDay} className="per-day"
           onChange={(e) => setPerDay(Math.max(1, Math.min(PER_DAY_MAX, Math.round(Number(e.target.value) || 1))))} /></label>}
-      {bucket && <p className="hint">Each day picks the items that have gone longest without being done. Remove the bucket to make it a one-off.</p>}
+      {bucket && <p className="hint">Add its items under Bucket below. Each day picks the ones that have gone longest without being done. Remove the bucket to make it a one-off.</p>}
     </div>}
     <p className="hint">{upcoming.weekdays.length ? `Repeats ${upcoming.weekdays.length === 7 ? 'every day' : `on ${describeDays(upcoming.weekdays)}`}` : 'Doesn’t repeat'}
       {upcoming.missed === 'drop' ? ', and drops off when missed.' : ', and rolls over when missed.'}
