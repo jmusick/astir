@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extraPick, newPoolItem, pickChecked, pickSkipped, poolEdited, poolRemoved } from '../../src/sync/buckets';
+import { extraPick, livePool, newPoolItem, pickChecked, pickSkipped, poolEdited, poolRemoved, poolRepositioned } from '../../src/sync/buckets';
 import { EVERY_DAY, newHabit, newTodayTask, reorderedToday, repeatChanged, todayView } from '../../src/sync/daily';
 import { historyDay } from '../../src/sync/history';
 import { remindersDue } from '../../src/sync/reminders';
@@ -175,6 +175,18 @@ describe('a bucket', () => {
     expect(remindersDue(records, versions, at - 1, at)).toHaveLength(1);
     doPick(records, MONDAY, 'Iron Tide');
     expect(remindersDue(records, versions, at - 1, at)).toEqual([]);
+  });
+
+  it('reorders items by drag, editing only the moved one, which decides who goes first among ties', () => {
+    const records = social();
+    doPick(records, MONDAY, 'Iron Tide');
+    const moved = poolRepositioned(livePool(records, 'post'), 2, 0);
+    expect(moved.map((record) => record.id)).toEqual(['p2']);
+    apply(records, moved);
+    expect(livePool(records, 'post').map((entry) => entry.data!.name)).toEqual(['Stone Dragon Media', 'Iron Tide', 'Rust Belt Records']);
+    // Today's recorded pick stays put (D61); tomorrow, the moved item leads the never-done ones.
+    expect(picks(records, MONDAY)).toEqual(['Iron Tide']);
+    expect(picks(records, TUESDAY)).toEqual(['Stone Dragon Media']);
   });
 
   it('isn’t offered on a one-off, and is removed when a task becomes one', () => {

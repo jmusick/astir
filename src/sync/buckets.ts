@@ -1,4 +1,4 @@
-import { blank, cleanNotes, cleanTitle, tombstone } from './records';
+import { blank, cleanNotes, cleanTitle, reorder, tombstone } from './records';
 import { recordKey } from './types';
 import type { CompletionData, ItemKind, PickData, PoolData, ScheduleData, SyncRecord } from './types';
 
@@ -185,6 +185,15 @@ export function newPoolItem(id: string, itemId: string, name: string, position: 
 export function poolEdited(pool: SyncRecord<PoolData>, changes: Partial<Pick<PoolData, 'name' | 'notes' | 'paused'>>): SyncRecord[] {
   if (changes.notes !== undefined) { const r = cleanNotes(changes.notes); if ('error' in r) throw new Error(r.error); changes = { ...changes, notes: r.notes }; }
   return [{ ...pool, data: { ...pool.data!, ...changes } }];
+}
+
+/**
+ * A pool after a drag (D49): only the moved item changes, like a subtask. The order breaks ties in the
+ * line, so it decides which never-done items come first; it never moves a pick already recorded (D61).
+ */
+export function poolRepositioned(pool: readonly SyncRecord<PoolData>[], from: number, to: number): SyncRecord[] {
+  return reorder(pool, (entry) => entry.data!.position ?? 0, from, to)
+    .map(({ item, place }) => ({ ...item, data: { ...item.data!, position: place } }));
 }
 
 /** A deleted pool item leaves the rotation; its tombstone keeps its name for past picks (D34). */

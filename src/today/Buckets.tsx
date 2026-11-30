@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
-import type { FormEvent } from 'react';
-import { extraPick, newPoolItem, pickSkipped, POOL_MAX, poolEdited, poolRemoved } from '../sync/buckets';
+import type { FormEvent, ReactNode } from 'react';
+import { extraPick, newPoolItem, pickSkipped, POOL_MAX, poolEdited, poolRemoved, poolRepositioned } from '../sync/buckets';
+import Sortable from '../ui/Sortable';
 import { cleanTitle, NOTES_MAX, TITLE_MAX } from '../sync/daily';
 import type { TodayEntry } from '../sync/daily';
 import type { ItemData, PoolData, SyncRecord } from '../sync/types';
@@ -37,7 +38,7 @@ export function BucketActions({ entry, day, save }: { entry: TodayEntry; day: st
   </span>;
 }
 
-/** A bucket task's pool (D58): add items, give them notes, pause or delete them. Changes apply at once. */
+/** A bucket task's pool (D58): add items, give them notes, pause, delete or drag them into order. Changes apply at once. */
 export function PoolEditor({ item, pool, day, save }: { item: SyncRecord<ItemData>; pool: SyncRecord<PoolData>[]; day: string; save: Save }) {
   const id = useId();
   const [name, setName] = useState('');
@@ -53,9 +54,10 @@ export function PoolEditor({ item, pool, day, save }: { item: SyncRecord<ItemDat
   }
   return <div className="pool" aria-labelledby={`${id}-pool`}>
     <h3 id={`${id}-pool`}>Bucket</h3>
-    {pool.length > 0 ? <ul>
-      {pool.map((entry) => <PoolRow key={entry.id} pool={entry} save={save} />)}
-    </ul> : <p className="hint">Add the items it cycles through, like the accounts you post for.</p>}
+    {pool.length > 0 ? <Sortable items={pool} keyOf={(entry) => entry.id} labelOf={(entry) => entry.data!.name}
+      onMove={(from, to) => save(poolRepositioned(pool, from, to))}
+      render={(entry, handle) => <PoolRow key={entry.id} pool={entry} save={save} handle={handle} />} />
+    : <p className="hint">Add the items it cycles through, like the accounts you post for.</p>}
     <form className="add" onSubmit={add} aria-label={`Add to ${item.data!.title}’s bucket`}>
       <label htmlFor={`${id}-name`}>New bucket item</label>
       <div className="add-row small">
@@ -68,7 +70,7 @@ export function PoolEditor({ item, pool, day, save }: { item: SyncRecord<ItemDat
   </div>;
 }
 
-function PoolRow({ pool, save }: { pool: SyncRecord<PoolData>; save: Save }) {
+function PoolRow({ pool, save, handle }: { pool: SyncRecord<PoolData>; save: Save; handle: ReactNode }) {
   const id = useId();
   const data = pool.data!;
   const [notes, setNotes] = useState(data.notes ?? '');
@@ -80,6 +82,7 @@ function PoolRow({ pool, save }: { pool: SyncRecord<PoolData>; save: Save }) {
   }, [confirming]);
   return <li className={`pool-item${data.paused ? ' paused' : ''}`}>
     <div className="pool-head">
+      {handle}
       <span className="title">{data.name}{data.paused && <span className="chip"> Paused</span>}</span>
       <label className="choice"><input type="checkbox" checked={!!data.paused} onChange={(e) => save(poolEdited(pool, { paused: e.target.checked }))} /> Pause</label>
       {confirming

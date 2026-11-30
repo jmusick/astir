@@ -122,7 +122,7 @@ input.check:checked::after { opacity: 1; }
 .chip.repeats { display: inline-flex; align-items: center; }
 .chip.repeats svg { width: 16px; height: 16px; }
 .drag-handle { flex: 0 0 auto; justify-content: center; cursor: grab; touch-action: none; }
-.item.dragging { position: relative; z-index: 1; background: var(--surface); outline: 2px solid var(--accent); cursor: grabbing; }
+.item.dragging, .pool-item.dragging { position: relative; z-index: 1; background: var(--surface); outline: 2px solid var(--accent); cursor: grabbing; }
 .carried { display: inline-block; color: var(--danger); font-size: 1rem; font-weight: 600; margin-bottom: .25rem; }
 .actions { display: flex; align-items: center; gap: .5rem; }
 button.icon { display: inline-flex; min-width: 44px; min-height: 44px; background: transparent; color: var(--muted); padding: .5rem; font-weight: 600; }

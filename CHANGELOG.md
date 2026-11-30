@@ -4,6 +4,10 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Drag a bucket's items into order, or move them with the arrow keys, the same way you order tasks. The order decides which items come first among those that haven't been done yet, such as on a new bucket's first time around. After that, the item that's gone longest without being done still comes next.
+
 ## [0.15.1] - 2026-11-29
 
 ### Changed
