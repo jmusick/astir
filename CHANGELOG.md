@@ -4,6 +4,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-04
+
 ### Changed
 
 - Today is more compact, so a day's list fits in a small window without scrolling. Rows are shorter, and a task's repeat icon, tags and Skip sit on one line beside or under its title instead of each taking a line of their own. The Today heading and progress card take less room, most of all in a narrow window.
@@ -131,7 +133,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 - Astir has a home at [astir.stonedragonmedia.com](https://astir.stonedragonmedia.com). There's nothing to use yet: the page is a placeholder while the daily list is built.
 - Astir's code is available under the Astir Non-Commercial License: free for personal and non-commercial use.
 
-[Unreleased]: https://github.com/jmusick/astir/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/jmusick/astir/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/jmusick/astir/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/jmusick/astir/compare/v0.15.1...v0.16.0
 [0.15.1]: https://github.com/jmusick/astir/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/jmusick/astir/compare/v0.14.0...v0.15.0
