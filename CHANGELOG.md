@@ -4,6 +4,10 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Today is more compact, so a day's list fits in a small window without scrolling. Rows are shorter, and a task's repeat icon, tags and Skip sit on one line beside or under its title instead of each taking a line of their own. The Today heading and progress card take less room, most of all in a narrow window.
+
 ## [0.16.0] - 2026-11-29
 
 ### Added
