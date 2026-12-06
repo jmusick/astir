@@ -22,13 +22,12 @@ import { useReminders } from '../reminders/useReminders';
 import { AddTodayForm } from './AddForms';
 import { BucketActions, RecordPicks } from './Buckets';
 import ItemDetails from './ItemDetails';
-import { ItemMeta } from './ItemMeta';
+import { bucketTags, itemTags } from './ItemMeta';
 import ItemRow from './ItemRow';
 import ProgressRing from './ProgressRing';
 import SyncStatusLine from './SyncStatusLine';
 import { useSyncEngine } from './useSyncEngine';
 import Brand from '../ui/Brand';
-import Icon from '../ui/Icon';
 import Sortable from '../ui/Sortable';
 
 const SIGN_OUT_SYNC_MS = 8_000;
@@ -168,21 +167,17 @@ export default function TodayScreen({ account, onSignedOut }: { account: Account
         : route.screen === 'history'
         ? <HistoryScreen records={snapshot!.records} today={day} versions={versions} requested={route.day} />
         : <>
-          <section className="hero" aria-labelledby="today-heading">
-            <div className="day-title">
-              <p className="date">{dayLabel(day)}</p>
-              <h1 id="today-heading">Today</h1>
-              <button type="button" className="hero-add" onClick={() => document.getElementById('today-task-title')?.focus()}><Icon name="plus" />Add task</button>
-            </div>
-            <div className="daily-progress">
+          {/* The nav already says this is Today, so the day's date is the title, with its progress beside it. */}
+          <section className="day-head" aria-labelledby="today-heading">
+            <h1 id="today-heading"><span className="sr-only">Today, </span>{dayLabel(day)}</h1>
+            <div className="day-progress">
               <ProgressRing percent={view.percent} done={view.done} total={view.total} />
               <div className="progress-copy">
-              <h2>{view.total ? `${view.total - view.done} to go` : 'A fresh day'}</h2>
-              <p className="tally">{view.total ? `${view.done} done today` : 'Nothing planned yet'}</p>
-              <p className="resets">Resets at {hourLabel(upcoming.startHour)}</p>
-              {view.total > 0 && view.done === view.total && <p className="cheer">Everything’s done. Enjoy the rest of your day.</p>}
+                <h2>{view.total ? `${view.total - view.done} to go` : 'A fresh day'}</h2>
+                <p className="tally">{view.total ? `${view.done} done today` : 'Nothing planned yet'}, resets at {hourLabel(upcoming.startHour)}</p>
               </div>
             </div>
+            {view.total > 0 && view.done === view.total && <p className="cheer">Everything’s done. Enjoy the rest of your day.</p>}
           </section>
           {versions.length > 0 && upcoming.timeZone !== device && !keepZone && <div className="notice zone" role="status">
             <p>This device is on {device.replaceAll('_', ' ')} time, but your day follows {upcoming.timeZone.replaceAll('_', ' ')}.</p>
@@ -206,20 +201,16 @@ export default function TodayScreen({ account, onSignedOut }: { account: Account
                   onMove={(from, to) => save(reorderedToday(view.entries, from, to))}
                   render={(entry, handle) => <ItemRow key={todayRowKey(entry)} item={entry.item} done={entry.done} handle={handle} pickName={entry.pick?.name}
                     kind={entry.source === 'habit' ? 'habit' : 'task'} dayCount={entry.dayCount} carriedFrom={entry.carry}
-                    meta={<>
-                      <ItemMeta subtasks={entry.subtasks} repeats={entry.repeats && repeatLabel(entry.repeats)} from={entry.listTitle}
-                        due={entry.source === 'list' ? { label: dueLabel(entry.item.data!.dueDay!, day), late: (entry.overdue ?? 0) > 0 && !entry.done } : undefined} />
-                      <BucketActions entry={entry} day={day} save={save} />
-                    </>}
+                    tags={[...itemTags({ subtasks: entry.subtasks, repeats: entry.repeats && repeatLabel(entry.repeats), from: entry.listTitle,
+                      due: entry.source === 'list' ? { label: dueLabel(entry.item.data!.dueDay!, day), late: (entry.overdue ?? 0) > 0 && !entry.done } : undefined }), ...bucketTags(entry)]}
+                    actions={<BucketActions entry={entry} day={day} save={save} />}
                     details={() => <ItemDetails item={entry.item} pickNotes={entry.pick && { name: entry.pick.name, notes: entry.pick.notes }}
                       checkSubtask={entry.pick && ((sub, checked) => pickSubtaskChecked(entry.pick!.record, sub.item.id, checked))} subtasks={entry.subtasks} subtaskDay={entry.subtaskDay} day={day} timeZone={zone} save={save} records={snapshot!.records} />}
                     onToggle={(checked) => save(entry.pick ? pickChecked(entry.pick.record, checked) : entry.source === 'list' ? setCompleted(entry.item, day, checked) : checkedOff(entry, checked))}
                     onRename={(title) => save(renamed(entry.item, title))}
                     onDelete={() => save(removed(entry.item, snapshot!.records))} />} />
               : <p className="empty">{view.isNew ? 'Add a task below. It can be just for today, or repeat every day or on the days you choose.' : 'Nothing planned for today.'}</p>}
-          </section>
-          {/* Its own panel, so an open task at the end of the list never reads as part of it. */}
-          <section className="panel add-panel" aria-label="Add a task">
+            {/* The add box is the list's next row; an open last task gets room before it. */}
             <AddTodayForm key={day} day={day} first={view.isNew} onAdd={(title, weekdays, missed) => {
               const id = crypto.randomUUID();
               const place = todayBottom(snapshot!.records, Date.now());

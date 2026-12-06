@@ -5,9 +5,10 @@ import { dueLabel, listView, newListTask, removedList, renamedList, tasksInList 
 import type { TaskEntry } from '../sync/lists';
 import type { SyncRecord } from '../sync/types';
 import { todayHref } from '../route';
+import { AddRow } from '../today/AddForms';
 import ItemDetails from '../today/ItemDetails';
 import ItemRow from '../today/ItemRow';
-import { ItemMeta } from '../today/ItemMeta';
+import { itemTags } from '../today/ItemMeta';
 import Sortable from '../ui/Sortable';
 
 interface Props {
@@ -43,7 +44,7 @@ export default function ListScreen({ listId, records, day, timeZone, save, synce
   const title = list.data!.title;
 
   const row = ({ item, done: checked, subtasks }: TaskEntry, handle?: ReactNode) => <ItemRow key={item.id} item={item} done={checked} kind="task" handle={handle}
-    meta={<ItemMeta subtasks={subtasks} due={item.data!.dueDay ? { label: dueLabel(item.data!.dueDay, day), late: !checked && item.data!.dueDay < day } : undefined} />}
+    tags={itemTags({ subtasks, due: item.data!.dueDay ? { label: dueLabel(item.data!.dueDay, day), late: !checked && item.data!.dueDay < day } : undefined })}
     details={() => <ItemDetails item={item} subtasks={subtasks} day={day} timeZone={timeZone} save={save} />}
     onToggle={(value) => save(setCompleted(item, day, value))}
     onRename={(name) => save(renamed(item, name))}
@@ -116,14 +117,9 @@ function AddListTaskForm({ listTitle, first, onAdd }: { listTitle: string; first
     onAdd(result.title, dueDay || null);
     setTitle(''); setDueDay('');
   }
-  return <form className="add add-task" onSubmit={submit} aria-label={`Add a task to ${listTitle}`}>
-    <label htmlFor={id}>New task in {listTitle}</label>
-    <div className="add-row">
-      <input id={id} placeholder={first ? 'Your first task here' : 'Task name'} value={title} maxLength={TITLE_MAX}
-        onChange={(e) => setTitle(e.target.value)} />
-      <button type="submit">Add</button>
-    </div>
-    <label className="choice due-choice">Due <input type="date" value={dueDay} min="0001-01-01" max="9999-12-31" onChange={(e) => setDueDay(e.target.value)} /></label>
+  return <AddRow id={id} label={`New task in ${listTitle}`} formLabel={`Add a task to ${listTitle}`} onSubmit={submit}
+    placeholder={first ? 'Your first task here' : 'Add a task'} title={title} onTitle={setTitle}
+    options={<label className="choice due-choice">Due <input type="date" value={dueDay} min="0001-01-01" max="9999-12-31" onChange={(e) => setDueDay(e.target.value)} /></label>}>
     {error && <p className="form-error" role="alert">{error}</p>}
-  </form>;
+  </AddRow>;
 }

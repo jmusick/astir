@@ -1,4 +1,4 @@
-import { useContext, useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useContext, useEffect, useId, useRef, useState } from 'react';
 import { FocusItem } from '../reminders/focusItem';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { carriedLabel, cleanTitle, TITLE_MAX } from '../sync/daily';
@@ -16,8 +16,10 @@ interface Props {
   dayCount?: number;
   /** The day its carry began, for the carried tag's tooltip. */
   carriedFrom?: string;
-  /** Small tags after the title, such as a due date or subtask progress. */
-  meta?: ReactNode;
+  /** Small tags in the title's line, such as a due date or subtask progress. */
+  tags?: ReactNode[];
+  /** Row actions that sit at the end of the row, before its details arrow, such as a pick's Skip. */
+  actions?: ReactNode;
   /** Notes, dates and subtasks, shown below the row when opened. */
   details?: () => ReactNode;
   /** The drag handle when the row sits in a reorderable list (D49). */
@@ -26,7 +28,7 @@ interface Props {
   pickName?: string;
 }
 
-export default function ItemRow({ item, done, kind, onToggle, onRename, onDelete, dayCount = 1, carriedFrom, meta, details, handle, pickName }: Props) {
+export default function ItemRow({ item, done, kind, onToggle, onRename, onDelete, dayCount = 1, carriedFrom, tags = [], actions, details, handle, pickName }: Props) {
   const title = item.data!.title;
   const label = pickName ? `${title}: ${pickName}` : title;
   const id = useId();
@@ -97,10 +99,11 @@ export default function ItemRow({ item, done, kind, onToggle, onRename, onDelete
       <div className="item-content">{editing
         ? <input className="rename" aria-label={`Rename “${title}”`} value={draft} maxLength={TITLE_MAX} autoFocus
             onChange={(e) => setDraft(e.target.value)} onKeyDown={keys} onBlur={() => finish(true)} />
-        : <label className="title" htmlFor={`${id}-check`}>{label}</label>}
-      {!editing && dayCount > 1 && <span className="carried" title={`Carried over from ${carriedFrom ?? item.data!.originalDay}`}>{carriedLabel(dayCount)}</span>}
-      {!editing && meta}
+        : <label className="title" htmlFor={`${id}-check`}><TitleWithTags text={label} tags={dayCount > 1
+            ? [<span key="carried" className="chip carried" title={`Carried over from ${carriedFrom ?? item.data!.originalDay}`}>{carriedLabel(dayCount)}</span>, ...tags]
+            : tags} /></label>}
       </div>
+      {!editing && actions}
       {/* An open task keeps its rename and delete on its own row, next to its title. */}
       {!editing && opened && <div className="actions">{editActions}</div>}
       {!editing && (details
@@ -110,4 +113,22 @@ export default function ItemRow({ item, done, kind, onToggle, onRename, onDelete
     </div>
     {opened && <div className="details" id={`${id}-details`}>{details()}</div>}
   </li>;
+}
+
+/** Longer than this, a title's last word may wrap away from its first tag rather than overflow. */
+const GLUE_MAX = 24;
+
+/**
+ * A title with its tags in the same line of text. The first tag stays with the title's last word,
+ * so a repeat icon or due date never wraps onto a line by itself; the rest wrap between tags.
+ */
+function TitleWithTags({ text, tags }: { text: string; tags: ReactNode[] }) {
+  if (!tags.length) return <>{text}</>;
+  const [first, ...rest] = tags;
+  const cut = text.lastIndexOf(' ') + 1;
+  const tail = text.slice(cut);
+  return <>
+    {tail.length > GLUE_MAX ? <>{text}{first}</> : <>{text.slice(0, cut)}<span className="tail">{tail}{first}</span></>}
+    {rest.map((tag, i) => <Fragment key={i}>{' '}{tag}</Fragment>)}
+  </>;
 }

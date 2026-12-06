@@ -9,6 +9,5 @@ export default function ProgressRing({ percent, done, total }: { percent: number
       <circle className="ring-fill" cx="60" cy="60" r={RADIUS}
         strokeDasharray={CIRCUMFERENCE} strokeDashoffset={CIRCUMFERENCE * (1 - clamped / 100)} />
     </svg>
-    <span className="ring-label" aria-hidden="true">{done}<small>of {total}</small></span>
   </div>;
 }

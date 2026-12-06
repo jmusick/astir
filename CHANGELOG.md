@@ -8,6 +8,15 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 - The footer links to Stone Dragon Media's website. In the Windows app it opens in your browser.
 
+### Changed
+
+- Today has a cleaner layout. The date is now the page title, with the progress ring, what's left and when the day resets on the same line, and the list sits right under it in one column.
+- Adding a task happens in the list's last row, on Today and in your lists. The repeat and due-date choices show up while you're typing a task.
+- A task's repeat icon, due date and other tags now stay with the end of its title instead of wrapping onto a line by themselves. Skip sits at the end of the row, next to the arrow that opens the task.
+- Page titles are the same size on every screen, and the buttons in the top bar share one style.
+- The views bar is now one tidy row at every window size. Today always shows, then as many of your lists as fit, with the list you're on always among them. The rest are under More. History and New list are icon buttons at the end of the row.
+- The sync status under your list is centered.
+
 ## [0.18.0] - 2026-12-05
 
 ### Added

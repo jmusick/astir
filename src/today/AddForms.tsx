@@ -1,8 +1,33 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FocusEvent, FormEvent, ReactNode } from 'react';
 import { cleanTitle, defaultMissed, describeDays, EVERY_DAY, TITLE_MAX, WEEK } from '../sync/daily';
 import type { Missed } from '../sync/daily';
 import { weekdayOf } from '../sync/day';
+import Icon from '../ui/Icon';
+
+/**
+ * A list's add box, drawn as the list's next row: a plus where the checkbox goes and the input's
+ * text in line with the titles. Its options show while it's in use or holds a title.
+ */
+export function AddRow({ id, label, placeholder, title, onTitle, options, children, onSubmit, formLabel }: {
+  id: string; label: string; placeholder: string; title: string; onTitle: (title: string) => void;
+  options: ReactNode; children?: ReactNode; onSubmit: (event: FormEvent<HTMLFormElement>) => void; formLabel: string;
+}) {
+  const [focused, setFocused] = useState(false);
+  const leave = (event: FocusEvent<HTMLFormElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+  };
+  return <form className="add add-task" onSubmit={onSubmit} aria-label={formLabel} onFocus={() => setFocused(true)} onBlur={leave}>
+    <div className="add-row">
+      <span className="add-mark" aria-hidden="true"><Icon name="plus" /></span>
+      <label htmlFor={id} className="sr-only">{label}</label>
+      <input id={id} placeholder={placeholder} value={title} maxLength={TITLE_MAX} onChange={(e) => onTitle(e.target.value)} />
+      <button type="submit">Add</button>
+    </div>
+    {(focused || title.trim() !== '') && <div className="add-options">{options}</div>}
+    {children}
+  </form>;
+}
 
 const SHORT = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -66,16 +91,13 @@ export function AddTodayForm({ day, first, onAdd }: { day: string; first: boolea
     if (weekdays && !weekdays.includes(weekdayOf(day))) setMessage(`Added. It isn’t scheduled today, so you’ll see it on ${describeDays(weekdays)}.`);
   }
 
-  return <form className="add add-task" onSubmit={submit} aria-label="Add a task for today">
-    <label htmlFor="today-task-title">New task</label>
-    <div className="add-row">
-      <input id="today-task-title" placeholder={first ? 'Your first task, like “Read 10 pages”' : 'Add a task'} value={title} maxLength={TITLE_MAX}
-        onChange={(e) => setTitle(e.target.value)} />
-      <button type="submit">Add</button>
-    </div>
-    <RepeatFields name="add-repeat" repeat={repeat} chosen={chosen} onRepeat={setRepeat} onChosen={setChosen} />
-    <MissedFields name="add-missed" missed={missed} onMissed={setMissed} />
+  return <AddRow id="today-task-title" label="New task" formLabel="Add a task for today" onSubmit={submit}
+    placeholder={first ? 'Your first task, like “Read 10 pages”' : 'Add a task'} title={title} onTitle={setTitle}
+    options={<>
+      <RepeatFields name="add-repeat" repeat={repeat} chosen={chosen} onRepeat={setRepeat} onChosen={setChosen} />
+      <MissedFields name="add-missed" missed={missed} onMissed={setMissed} />
+    </>}>
     {error && <p className="form-error" role="alert">{error}</p>}
     {message && <p className="form-note" role="status">{message}</p>}
-  </form>;
+  </AddRow>;
 }

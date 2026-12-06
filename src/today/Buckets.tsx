@@ -22,16 +22,16 @@ export function RecordPicks({ picks, ready, save }: { picks: SyncRecord[]; ready
   return null;
 }
 
-/** A pick row's Skip, Do another on the last one once all are done (D57), and the empty-pool note (D62). */
+/** A pick row's Skip, and Do another on the last one once all are done (D57). */
 export function BucketActions({ entry, day, save }: { entry: TodayEntry; day: string; save: Save }) {
-  if (entry.bucketEmpty) return <span className="meta"><span className="chip">Its bucket has nothing active</span></span>;
   if (!entry.pick) return null;
   const { record, extra } = entry.pick;
   const another = entry.another;
-  return <span className="meta bucket-actions">
-    {extra && <span className="chip">Extra</span>}
-    {/* Only a fresh pick can be skipped; a carried one waits until it's done (D74). */}
-    {!record.data!.done && !extra && !entry.carry && <button type="button" className="link" onClick={() => save(pickSkipped(record))}
+  // Only a fresh pick can be skipped; a carried one waits until it's done (D74).
+  const skip = !record.data!.done && !extra && !entry.carry;
+  if (!skip && !another) return null;
+  return <span className="bucket-actions">
+    {skip && <button type="button" className="link" onClick={() => save(pickSkipped(record))}
       aria-label={`Skip ${entry.pick.name} today`}>Skip</button>}
     {another && <button type="button" className="link" onClick={() => save(extraPick(entry.item.id, day, another, (entry.sub ?? 0) + 1))}
       aria-label={`Do another: ${another.data!.name}`}>Do another</button>}

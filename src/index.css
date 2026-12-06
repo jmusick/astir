@@ -5,7 +5,7 @@
 body { margin: 0; color: var(--text); background: var(--bg); }
 main { margin: 0 auto; padding: 3rem 1.25rem; }
 main.auth { max-width: 32rem; }
-main.today { max-width: 90rem; padding: 1.5rem 2.75rem 2.5rem; }
+main.today { max-width: 64rem; padding: 1.5rem 2.75rem 2.5rem; }
 button, input, textarea, select { font: inherit; }
 button, a, input, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; font-weight: 700; padding: .6rem 1rem; background: var(--accent); color: var(--on-tone); border: 0; border-radius: 4px; cursor: pointer; }
@@ -20,7 +20,7 @@ label { display: grid; gap: .35rem; font-weight: 600; }
 form { display: grid; gap: 1rem; }
 a { color: var(--link); text-underline-offset: .2em; }
 h1, h2, h3 { text-wrap: balance; }
-h1 { font-size: 3rem; line-height: 1.05; letter-spacing: -.04em; margin: 0 0 1.5rem; font-weight: 900; }
+h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.03em; margin: 0 0 1.5rem; font-weight: 900; }
 h2 { font-size: 1.25rem; line-height: 1.25; }
 p { text-wrap: pretty; overflow-wrap: anywhere; }
 svg { flex-shrink: 0; }
@@ -47,41 +47,54 @@ nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; }
 .challenge { min-width: 0; }
 
 /* A horizontal workspace bar, with wrapping rather than squeezed navigation. */
-.topbar { display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; border-bottom: 2px solid var(--text); padding-bottom: 1.25rem; }
+.topbar { display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 1.25rem; }
+/* Every control in the bar reads the same; only the current page is filled. */
+.topbar button.quiet { border-color: transparent; }
 .account-menu { display: flex; align-items: center; gap: .75rem; min-width: 0; margin-left: auto; }
 .who { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14rem; }
 .settings-link { min-height: 44px; display: inline-flex; align-items: center; padding: .5rem; color: var(--text); font-weight: 600; text-decoration: none; }
 .settings-link[aria-current='page'] { color: var(--on-highlight); background: var(--highlight); }
 button.quiet { background: transparent; color: var(--text); border: 1px solid var(--line); padding: .5rem .75rem; font-weight: 600; }
 button.link { background: transparent; color: var(--link); text-decoration: underline; text-underline-offset: .2em; padding: .35rem 0; font-weight: 600; }
-nav.views { flex: 1; min-width: 0; margin: 0; }
-nav.views ul { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
-nav.views li { min-width: 0; max-width: 100%; }
+/* The views get a row of their own under the wordmark at every width, so any number of lists lines up at the page edge. */
+nav.views { display: block; position: relative; flex: 1 1 100%; order: 3; min-width: 0; margin: 0; }
+/* One row that never wraps or scrolls: Today and the lists that fit, then More; History and New list at the end. */
+.views-row { display: flex; align-items: center; gap: .5rem; }
+nav.views ul { display: flex; align-items: center; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.views-main { flex: 1 1 0; min-width: 0; }
+.views-main > li { flex-shrink: 0; }
+.views-tools { display: flex; align-items: center; gap: .25rem; flex-shrink: 0; }
+.views-tools a, .views-tools button { min-width: 44px; padding: .5rem; justify-content: center; }
+.more-lists { gap: .25rem; }
+.more-lists svg { width: 18px; height: 18px; }
+.more-menu { position: fixed; inset: auto; margin: 0; padding: .375rem; min-width: 12rem; max-width: min(20rem, calc(100vw - 1rem)); max-height: 60vh; overflow-y: auto; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / .3); }
+nav.views .more-menu ul { display: grid; gap: .125rem; }
+nav.views .more-menu a { display: flex; max-width: none; }
+.more-menu .count { margin-left: auto; }
+/* Hidden copies of every list link, measured by ListsNav to decide which fit. */
+.views-measure { position: absolute; top: 0; left: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.views-measure > li { flex-shrink: 0; }
 nav.views a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .75rem; border-radius: 4px; color: var(--text); text-decoration: none; font-weight: 600; max-width: 18rem; }
 nav.views a[aria-current='page'] { color: var(--on-highlight); background: var(--highlight); font-weight: 700; }
 .list-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 nav.views .count { font-variant-numeric: tabular-nums; }
 nav.views .form-error { margin-top: .5rem; }
-.new-list { display: flex; gap: .5rem; max-width: 100%; }
-.new-list input { width: 12rem; }
+.new-list { display: flex; gap: .5rem; max-width: 24rem; margin-top: .5rem; }
+.new-list input { flex: 1; }
 
-/* Today: a large day heading, progress block and three-column working surface. */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 430px); align-items: center; gap: 2rem; margin: 1.75rem 0 1.5rem; }
-.hero h1 { font-size: 4.5rem; font-weight: 900; line-height: 1; letter-spacing: -.06em; margin: .5rem 0 1rem; }
-.date { margin: 0; color: var(--muted); }
-.daily-progress { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem; background: var(--highlight); color: var(--on-highlight); }
+/* Today: the day's date as the title, with its progress on the same line. */
+.day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; margin: 2rem 0 1.25rem; }
+.day-head h1 { margin: 0; }
+.day-progress { display: flex; align-items: center; gap: .75rem; }
 .progress-copy { min-width: 0; }
-.progress-copy h2 { font-size: 1.75rem; font-weight: 800; margin: 0; }
-.tally { font-variant-numeric: tabular-nums; margin: .25rem 0 0; }
-.resets { margin: .25rem 0 0; }
-.cheer { margin: .5rem 0 0; font-weight: 600; }
-.ring { position: relative; flex: 0 0 96px; width: 96px; height: 96px; }
+.progress-copy h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; margin: 0; }
+.tally { color: var(--muted); font-variant-numeric: tabular-nums; margin: .125rem 0 0; }
+.cheer { flex-basis: 100%; margin: 0; font-weight: 600; }
+.ring { flex: 0 0 48px; width: 48px; height: 48px; }
 .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke-width: 8; }
-.ring-track { stroke: color-mix(in srgb, var(--on-highlight) 25%, var(--highlight)); }
-.ring-fill { stroke: var(--on-highlight); stroke-linecap: round; }
-.ring-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .3rem; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.ring-label small { font-size: .875rem; font-weight: 400; }
+.ring circle { fill: none; stroke-width: 14; }
+.ring-track { stroke: var(--rule); }
+.ring-fill { stroke: var(--accent); stroke-linecap: round; }
 .welcome { padding: 1.25rem; margin-bottom: 1.5rem; background: var(--habit-tint); max-width: 70ch; }
 .welcome h2 { margin: 0 0 .5rem; }
 .welcome p { margin: 0; color: var(--muted); }
@@ -90,9 +103,7 @@ nav.views .form-error { margin-top: .5rem; }
 .panel.habits { background: var(--habit-tint); }
 .panel.tasks { background: var(--task-tint); }
 .panel.due { background: var(--due-tint); }
-.panel.day-list { background: var(--task-tint); max-width: 56rem; }
-/* Today's add box is its own panel, apart from whichever task is open at the end of the list. */
-.panel.add-panel { background: var(--habit-tint); max-width: 56rem; margin-top: 1rem; }
+.panel.day-list { background: var(--task-tint); }
 .panel.list { background: var(--list-tint); }
 .panel h2 { margin: 0 0 1rem; font-size: 1.25rem; color: var(--text); }
 .panel ul { list-style: none; margin: 0; padding: 0; }
@@ -102,8 +113,8 @@ nav.views .form-error { margin-top: .5rem; }
 .item:last-child { border-bottom: 0; }
 .item.focused { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .item-main { display: flex; align-items: center; gap: .25rem; min-height: 44px; }
-/* The title and its tags share a line, wrapping under it only when the title is long. */
-.item-content { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .625rem; }
+/* Tags sit in the title's line of text, the first kept with its last word (ItemRow's TitleWithTags). */
+.item-content { flex: 1; min-width: 0; }
 .item .title { display: block; min-width: 0; padding: .375rem 0; font-weight: 600; overflow-wrap: anywhere; cursor: pointer; }
 .item.done > .item-main .title { color: var(--muted); text-decoration: line-through; }
 .item .rename { min-width: 0; width: 100%; }
@@ -118,13 +129,17 @@ input.check:checked::after { opacity: 1; }
 .item.past.done .mark { position: relative; background: var(--accent); border-color: var(--accent); }
 .item.past.done .mark::after { content: ''; position: absolute; top: 5px; left: 8px; width: 5px; height: 9px; border: solid var(--on-tone); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 0; }
-.chip { font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
+.chip { font-size: .875rem; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
+/* Inline boxes, so a done task's line-through stays on its title. */
+.title .chip { display: inline-flex; align-items: center; margin-left: .5rem; vertical-align: .05em; }
+.title .tail { white-space: nowrap; }
 .chip.late { color: var(--danger); font-weight: 600; }
 .chip.repeats { display: inline-flex; align-items: center; }
 .chip.repeats svg { width: 16px; height: 16px; }
+.title .chip.repeats { vertical-align: -.15em; }
 .drag-handle { flex: 0 0 auto; justify-content: center; cursor: grab; touch-action: none; }
 .item.dragging, .pool-item.dragging { position: relative; z-index: 1; background: var(--surface); outline: 2px solid var(--accent); cursor: grabbing; }
-.carried { display: inline-block; color: var(--danger); font-size: .875rem; font-weight: 600; }
+.chip.carried { color: var(--danger); font-weight: 600; }
 .actions { display: flex; align-items: center; gap: .5rem; }
 button.icon { display: inline-flex; min-width: 44px; min-height: 44px; background: transparent; color: var(--muted); padding: .5rem; font-weight: 600; }
 button.icon svg { width: 18px; height: 18px; }
@@ -132,7 +147,7 @@ button.icon svg { width: 18px; height: 18px; }
 .details-arrow.open { transform: rotate(90deg); }
 button.icon.danger, button.quiet.danger, button.danger { color: var(--on-danger); background: var(--danger); border-color: var(--danger); }
 /* An open task is a card, so everything inside it reads as editing that task. */
-.item.open { margin: .5rem -.75rem; padding: 0 .75rem .75rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; }
+.item.open { margin: .5rem -.75rem; padding: 0 .75rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
 .item.open:last-child { border-bottom: 1px solid var(--line); }
 .item.open > .item-main { border-bottom: 1px solid var(--rule); }
 .details { margin: .75rem 0 0 44px; }
@@ -154,16 +169,27 @@ button.icon.danger, button.quiet.danger, button.danger { color: var(--on-danger)
 .pool-head .title { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .pool-item.paused .title { color: var(--muted); }
 .pick-notes { margin: 0; overflow-wrap: anywhere; }
-.bucket-actions button.link { min-height: 32px; font-size: .875rem; }
+.bucket-actions { display: flex; flex-shrink: 0; gap: .75rem; }
+.bucket-actions button.link { min-height: 44px; font-size: .875rem; }
 .repeat.missed legend { color: var(--muted); padding: 0; margin-right: .25rem; }
 .subtasks ul { margin-bottom: .5rem; }
 .add { gap: .75rem; margin-top: 1rem; }
-/* The panel's own add box sits apart from the list above it. */
-.add.add-task { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 2px solid var(--text); }
-.add.add-task > label { font-size: 1.125rem; font-weight: 800; }
-.add-panel .add.add-task { margin-top: 0; padding-top: 0; border-top: 0; }
-/* In a list, an open last task gets more room before the add box. */
-.panel.list ul:has(> .item.open:last-child) + .add.add-task { margin-top: 2.5rem; }
+/* A list's add box is its next row: a plus in the checkbox column, the input's text in line with the titles. */
+:root { --grip: 44px; --grip-gap: .25rem; }
+/* A list of one has no drag handles, so its add row loses the handle's column too. */
+.panel:not(:has(> ul > .item > .item-main > .drag-handle)) { --grip: 0px; --grip-gap: 0px; }
+.add.add-task { gap: .25rem; margin-top: 0; padding-block: .5rem; }
+.panel ul ~ .add.add-task { border-top: 1px solid var(--rule); }
+.panel ul:has(> .item.open:last-child) ~ .add.add-task { margin-top: 1rem; border-top: 0; }
+.add-task .add-row { align-items: center; gap: .25rem; padding-left: calc(var(--grip) + var(--grip-gap)); }
+.add-mark { display: grid; place-items: center; flex: 0 0 44px; height: 44px; color: var(--muted); }
+.add-mark svg { width: 24px; height: 24px; padding: 3px; border: 1.5px dashed var(--muted); border-radius: 50%; }
+.add-task .add-row input { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding-inline: 0; }
+.add-task .add-row button { margin-left: .5rem; }
+.add-options, .add-task > .form-error, .add-task > .form-note { padding-left: calc(var(--grip) + var(--grip-gap) + 44px + .25rem); }
+.add-options { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+/* A floated legend joins the fieldset's row, so the missed choice reads as one line. */
+.add-options .repeat.missed legend { float: left; }
 .add-row { display: flex; gap: .5rem; min-width: 0; }
 .add-row input { flex: 1; min-width: 0; }
 .add-row button { padding: .5rem .875rem; }
@@ -178,7 +204,7 @@ button.icon.danger, button.quiet.danger, button.danger { color: var(--on-danger)
 .weekday input:focus-visible + span { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
 .form-error { margin: 0; color: var(--danger); }
 .form-note { margin: 0; color: var(--muted); }
-.sync { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.25rem; color: var(--muted); }
+.sync { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin-top: 1.25rem; color: var(--muted); text-align: center; }
 .sync .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); }
 .sync .dot.wait { background: var(--accent); }
 .sync .dot.off { background: var(--muted); }
@@ -201,8 +227,9 @@ button.icon.danger, button.quiet.danger, button.danger { color: var(--on-danger)
 .done-tasks summary { cursor: pointer; font-weight: 700; color: var(--accent); width: fit-content; min-height: 44px; display: list-item; padding-top: .5rem; }
 .done-tasks ul { margin-top: .5rem; }
 .history-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-.history-head h1 { margin: .5rem 0; font-size: 3rem; }
+.history-head h1 { margin: .5rem 0; }
 .history-head .year { color: var(--muted); }
+.history-head .date { margin: 0; color: var(--muted); }
 .day-picker { display: flex; align-items: center; gap: .5rem; max-width: 100%; }
 .day-picker input { width: auto; min-width: 0; }
 .day-picker button.quiet { min-width: 44px; font-size: 1.25rem; }
@@ -256,19 +283,13 @@ kbd { font: inherit; font-weight: 700; padding: .05rem .4rem; border: 1px solid 
 @media (hover: hover) {
   button:hover:not(:disabled) { filter: brightness(.92); }
   button.quiet:hover, button.icon:hover, nav.views a:hover:not([aria-current]), .settings-link:hover, .theme-option:hover { background: var(--habit-tint); color: var(--text); }
-  .item .title:hover { color: var(--accent); }
 }
 @media (min-width: 1120px) {
   .history-screen .panels { grid-template-columns: 1fr 1fr; }
   .who { display: none; }
 }
 @media (min-width: 720px) and (max-width: 1119px) {
-  .topbar nav.views { flex-basis: 100%; order: 3; }
   .history-screen .panels { grid-template-columns: 1fr 1fr; }
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 1.5rem; }
-  .hero h1 { font-size: 3.75rem; }
-  .daily-progress { padding: 1.25rem; gap: 1rem; }
-  .ring { flex-basis: 88px; width: 88px; height: 88px; }
   .theme-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 719px) {
@@ -279,31 +300,18 @@ kbd { font: inherit; font-weight: 700; padding: .05rem .4rem; border: 1px solid 
   .brand svg { width: 26px; height: 26px; }
   .who { display: none; }
   .account-menu { gap: .5rem; }
-  .topbar nav.views { flex-basis: 100%; order: 3; }
-  nav.views ul { gap: .25rem; }
-  nav.views a { padding: .5rem .625rem; }
-  nav.views a, nav.views button { max-width: 100%; }
-  nav.views a svg { width: 18px; height: 18px; }
-  .new-list { flex-wrap: wrap; }
-  .new-list input { width: min(100%, 16rem); }
-  .hero { display: block; margin: .75rem 0 1rem; }
-  .day-title { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .125rem 1rem; }
-  .date { font-size: .875rem; }
-  .day-title .date { grid-column: 1 / -1; }
-  .hero h1 { font-size: clamp(2.25rem, 11vw, 3rem); margin: 0; }
-  .hero-add { padding: .5rem .75rem; }
-  .daily-progress { margin-top: .75rem; padding: .75rem 1rem; gap: 1rem; }
-  .ring { flex-basis: 64px; width: 64px; height: 64px; }
-  .ring-label { font-size: 1.125rem; gap: .2rem; }
-  .ring-label small { font-size: .75rem; }
-  .progress-copy h2 { font-size: 1.25rem; }
-  .progress-copy .tally, .progress-copy .resets { display: inline; margin: 0; font-size: .875rem; }
-  .progress-copy .tally::after { content: ' · '; }
+  .views-row, nav.views ul { gap: .25rem; }
+  /* Icons drop from the row's links on a phone, so more lists fit; the menu keeps them. */
+  .views-main > li > a svg, .views-measure > li > a svg { display: none; }
+  nav.views a { gap: .375rem; padding: .5rem; max-width: 12rem; }
+  .views-tools svg { width: 20px; height: 20px; }
+  h1 { font-size: 1.75rem; }
+  .day-head { margin: 1rem 0 .75rem; gap: .5rem 1rem; }
   .welcome { padding: 1rem; }
   .panel { padding: .75rem; }
   .panel.day-list { padding-block: .25rem; }
-  .panel.add-panel { margin-top: .75rem; }
   /* The grip needs less width than a button; it keeps its full height to tap. */
+  :root { --grip: 28px; }
   button.icon.drag-handle { min-width: 28px; padding-inline: .25rem; }
   .item.open { margin-inline: -.5rem; padding-inline: .5rem; }
   /* Rename and delete drop under the title so it keeps its width. */
@@ -311,7 +319,6 @@ kbd { font: inherit; font-weight: 700; padding: .05rem .4rem; border: 1px solid 
   .item.open > .item-main > .actions { order: 1; flex-basis: 100%; justify-content: flex-end; }
   .details { margin-left: 0; }
   .list-screen, .history-screen, .settings-screen { margin-top: 1.75rem; }
-  .list-head h1, .history-head h1 { font-size: 3rem; }
   .list-actions { margin-left: 0; }
   .theme-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .theme-option { padding: .75rem; gap: .4rem; }
