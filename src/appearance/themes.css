@@ -40,9 +40,36 @@
   --habit-tint: #30322c; --task-tint: #38352a; --due-tint: #2d332d; --list-tint: #30322c;
   --danger: #f0b5a4; --on-danger: #242522; --ok: #c2d6a6;
 }
+:root[data-theme='dusk'] {
+  color-scheme: dark;
+  --text: #f1ecf6; --muted: #c6bad3; --bg: #231d2c; --surface: #282132;
+  --line: #a194b0; --rule: #574b66; --accent: #cdb6f0; --accent-soft: #cdb6f0;
+  --link: #dcc9f7; --on-tone: #231d2c; --highlight: #44345a; --on-highlight: #f1ecf6;
+  --habit-tint: #2e2639; --task-tint: #362a40; --due-tint: #2b2836; --list-tint: #2e2639;
+  --danger: #f4aeb0; --on-danger: #231d2c; --ok: #bcd8a8;
+}
+:root[data-theme='moss'] {
+  color-scheme: dark;
+  --text: #eef3e8; --muted: #bccab3; --bg: #1a231c; --surface: #1e2820;
+  --line: #8fa086; --rule: #455443; --accent: #bfe08f; --accent-soft: #bfe08f;
+  --link: #cdea9f; --on-tone: #1a231c; --highlight: #34482c; --on-highlight: #eef3e8;
+  --habit-tint: #233025; --task-tint: #2c3826; --due-tint: #22302c; --list-tint: #233025;
+  --danger: #f2b29f; --on-danger: #1a231c; --ok: #bfe08f;
+}
+:root[data-theme='obsidian'] {
+  color-scheme: dark;
+  --text: #f3f4f6; --muted: #b9bdc6; --bg: #111214; --surface: #17181b;
+  --line: #8a8f99; --rule: #3a3d44; --accent: #c3d3f5; --accent-soft: #c3d3f5;
+  --link: #d3dff8; --on-tone: #111214; --highlight: #2a3243; --on-highlight: #f3f4f6;
+  --habit-tint: #1c1e22; --task-tint: #20242d; --due-tint: #1b2022; --list-tint: #1c1e22;
+  --danger: #f5aaa3; --on-danger: #111214; --ok: #b5d9a8;
+}
 :root { --habit: var(--accent); --task: var(--accent); --due: var(--accent); --list: var(--accent); }
 .theme-option[data-palette='signal'] { --sample-one: #f4d447; --sample-two: #20251f; --sample-three: #f3f4ee; }
 .theme-option[data-palette='blueprint'] { --sample-one: #c7ddf8; --sample-two: #214f85; --sample-three: #eef3f9; }
 .theme-option[data-palette='fern'] { --sample-one: #d6e3b8; --sample-two: #28513b; --sample-three: #edf3e9; }
 .theme-option[data-palette='midnight'] { --sample-one: #284953; --sample-two: #a5d8d2; --sample-three: #203842; }
 .theme-option[data-palette='carbon'] { --sample-one: #494128; --sample-two: #edcf80; --sample-three: #30322c; }
+.theme-option[data-palette='dusk'] { --sample-one: #44345a; --sample-two: #cdb6f0; --sample-three: #2e2639; }
+.theme-option[data-palette='moss'] { --sample-one: #34482c; --sample-two: #bfe08f; --sample-three: #233025; }
+.theme-option[data-palette='obsidian'] { --sample-one: #2a3243; --sample-two: #c3d3f5; --sample-three: #1c1e22; }

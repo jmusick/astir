@@ -6,6 +6,9 @@ export const themes = [
   { id: 'fern', name: 'Fern', description: 'Leaf and forest', mode: 'Light', background: '#fbfdf9', colors: ['#d6e3b8', '#28513b', '#edf3e9'] },
   { id: 'midnight', name: 'Midnight', description: 'Navy and sea glass', mode: 'Dark', background: '#172832', colors: ['#284953', '#a5d8d2', '#203842'] },
   { id: 'carbon', name: 'Carbon', description: 'Charcoal and amber', mode: 'Dark', background: '#242522', colors: ['#494128', '#edcf80', '#30322c'] },
+  { id: 'dusk', name: 'Dusk', description: 'Plum and lavender', mode: 'Dark', background: '#231d2c', colors: ['#44345a', '#cdb6f0', '#2e2639'] },
+  { id: 'moss', name: 'Moss', description: 'Forest and lime', mode: 'Dark', background: '#1a231c', colors: ['#34482c', '#bfe08f', '#233025'] },
+  { id: 'obsidian', name: 'Obsidian', description: 'Near-black and ice', mode: 'Dark', background: '#111214', colors: ['#2a3243', '#c3d3f5', '#1c1e22'] },
 ] as const;
 
 export type ThemeId = typeof themes[number]['id'];

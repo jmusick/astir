@@ -19,6 +19,9 @@ All colors live in `src/appearance/themes.css`. Avoid hard-coded product colors 
 | Fern | Light | `#fbfdf9` | `#233e2d` | `#d6e3b8` | `#28513b` |
 | Midnight | Dark | `#172832` | `#edf4f3` | `#284953` | `#a5d8d2` |
 | Carbon | Dark | `#242522` | `#f2f1e8` | `#494128` | `#edcf80` |
+| Dusk | Dark | `#231d2c` | `#f1ecf6` | `#44345a` | `#cdb6f0` |
+| Moss | Dark | `#1a231c` | `#eef3e8` | `#34482c` | `#bfe08f` |
+| Obsidian | Dark | `#111214` | `#f3f4f6` | `#2a3243` | `#c3d3f5` |
 
 The `astir-theme` preference is per device, outside account sync. The small HTML-head entry applies it before React renders. An unset or invalid preference follows the OS (Signal / Midnight); selecting any palette explicitly pins it. Other tabs and the quick-add webview follow storage changes. If persistence is blocked, the palette still applies and Settings explains how to retain it.
 

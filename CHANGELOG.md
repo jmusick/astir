@@ -4,6 +4,10 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Three new dark themes in Settings → Appearance: Dusk (plum and lavender), Moss (forest and lime) and Obsidian (near-black and ice blue).
+
 ## [0.17.0] - 2026-12-05
 
 ### Added
