@@ -249,6 +249,8 @@ kbd { font: inherit; font-weight: 700; padding: .05rem .4rem; border: 1px solid 
 #root:has(> .app-footer) { min-height: 100dvh; display: flex; flex-direction: column; }
 #root:has(> .app-footer) > main { width: 100%; }
 .app-footer { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; padding: 1.25rem 1rem 1.5rem; color: var(--muted); font-size: .875rem; border-top: 1px solid var(--rule); }
+.app-footer a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.app-footer a:hover { text-decoration-color: currentColor; }
 .update-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; padding: .75rem 1rem; background: var(--highlight); color: var(--on-highlight); border-bottom: 1px solid var(--line); }
 
 @media (hover: hover) {

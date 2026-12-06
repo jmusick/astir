@@ -29,6 +29,7 @@
       "identifier": "opener:allow-open-url",
       "allow": [
         { "url": "https://astir.stonedragonmedia.com/*" },
+        { "url": "https://stonedragonmedia.com/*" },
         { "url": "http://localhost:5173/*" }
       ]
     }

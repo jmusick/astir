@@ -4,6 +4,10 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- The footer links to Stone Dragon Media's website. In the Windows app it opens in your browser.
+
 ## [0.18.0] - 2026-12-05
 
 ### Added
