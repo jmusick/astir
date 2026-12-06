@@ -4,6 +4,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-05
+
 ### Changed
 
 - Settings is shorter and easier to scan. It's now three groups (Appearance, Your day and Account), plus On this computer in the Windows app. Each setting is one row with its control at the end.
@@ -167,7 +169,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 - Astir has a home at [astir.stonedragonmedia.com](https://astir.stonedragonmedia.com). There's nothing to use yet: the page is a placeholder while the daily list is built.
 - Astir's code is available under the Astir Non-Commercial License: free for personal and non-commercial use.
 
-[Unreleased]: https://github.com/jmusick/astir/compare/v0.19.0...HEAD
+[Unreleased]: https://github.com/jmusick/astir/compare/v0.20.0...HEAD
+[0.20.0]: https://github.com/jmusick/astir/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/jmusick/astir/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/jmusick/astir/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/jmusick/astir/compare/v0.16.1...v0.17.0
