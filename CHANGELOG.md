@@ -4,6 +4,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-06
+
 ### Changed
 
 - Your color theme now follows your account. Pick one in Settings and your browsers and the Windows app all switch to it. If you'd already picked one, the first device to update keeps its choice for the rest.
@@ -173,7 +175,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 - Astir has a home at [astir.stonedragonmedia.com](https://astir.stonedragonmedia.com). There's nothing to use yet: the page is a placeholder while the daily list is built.
 - Astir's code is available under the Astir Non-Commercial License: free for personal and non-commercial use.
 
-[Unreleased]: https://github.com/jmusick/astir/compare/v0.20.0...HEAD
+[Unreleased]: https://github.com/jmusick/astir/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/jmusick/astir/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/jmusick/astir/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/jmusick/astir/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/jmusick/astir/compare/v0.17.0...v0.18.0
