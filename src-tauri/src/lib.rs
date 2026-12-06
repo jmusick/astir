@@ -5,8 +5,11 @@
 use tauri::{
     menu::{Menu, MenuItem, PredefinedMenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    AppHandle, Emitter, Manager, WindowEvent,
+    AppHandle, Emitter, Manager, RunEvent, WindowEvent,
 };
+
+#[cfg(desktop)]
+mod window_state;
 
 /// Passed by the autostart entry so a login start stays in the tray (D35).
 const MINIMIZED_ARG: &str = "--minimized";
@@ -121,21 +124,38 @@ pub fn run() {
             }
             tray.build(app)?;
 
-            // The window starts hidden; a login start leaves it in the tray.
+            // The window starts hidden, at last launch's size and place (D76); a login start
+            // leaves it in the tray.
+            #[cfg(desktop)]
+            window_state::init(app.handle());
             if !std::env::args().any(|arg| arg == MINIMIZED_ARG) {
                 show_main(app.handle());
             }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![show_reminder])
-        .on_window_event(|window, event| {
+        .on_window_event(|window, event| match event {
             // Closing a window keeps Astir in the tray, syncing and reminding (D35); the quick-add
             // box just hides until it's wanted again. Quit is in the tray menu.
-            if let WindowEvent::CloseRequested { api, .. } = event {
+            WindowEvent::CloseRequested { api, .. } => {
                 api.prevent_close();
                 let _ = window.hide();
             }
+            #[cfg(desktop)]
+            WindowEvent::Moved(_) | WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }
+                if window.label() == "main" =>
+            {
+                window_state::changed(window.app_handle());
+            }
+            _ => {}
         })
-        .run(tauri::generate_context!())
-        .expect("error while running Astir");
+        .build(tauri::generate_context!())
+        .expect("error while building Astir")
+        .run(|_app, _event| {
+            // Quit saves the window's placement at once; moves and resizes are saved as they settle.
+            #[cfg(desktop)]
+            if let RunEvent::Exit = _event {
+                window_state::save_now(_app);
+            }
+        });
 }

@@ -4,6 +4,10 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- The Windows app opens at the size and place you left it, and maximized if it was, after you quit, after an update and at login. If that spot is no longer on a screen, for example after unplugging a monitor, it opens on your main screen instead, shrunk to fit if needed.
+
 ## [0.16.1] - 2026-12-04
 
 ### Changed
