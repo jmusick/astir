@@ -23,7 +23,7 @@ Early. Web accounts support sign-up, email verification, sign-in, password reset
 
 ## Appearance
 
-Astir uses the Signal design with Archivo type and a stepped logo. In Settings → Appearance, choose Signal, Blueprint or Fern (light), or Midnight or Carbon (dark). The preference stays on the device, works offline and follows through to the Windows quick-add box. Before you choose, Astir follows your system's light/dark preference. The layout adapts from a narrow utility window to a wide browser.
+Astir uses the Signal design with Archivo type and a stepped logo. In Settings → Appearance, choose Signal, Blueprint or Fern (light), or Midnight, Carbon, Dusk, Moss or Obsidian (dark). The preference stays on the device, works offline and follows through to the Windows quick-add box. Before you choose, Astir follows your system's light/dark preference. The layout adapts from a narrow utility window to a wide browser.
 
 ## Tech
 
