@@ -4,6 +4,13 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Settings is shorter and easier to scan. It's now three groups (Appearance, Your day and Account), plus On this computer in the Windows app. Each setting is one row with its control at the end.
+- The day-start and time zone choices save with a Save button that shows up once you change one of them.
+- Deleting your account now starts with a Delete account button, which opens the password and confirmation fields only when you need them.
+- Start with Windows is now a switch.
+
 ## [0.19.0] - 2026-12-05
 
 ### Added

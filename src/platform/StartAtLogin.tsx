@@ -33,13 +33,15 @@ export function StartAtLoginSetting() {
     setError(''); markAutostartOffered();
     try { await setStartsAtLogin(next); setOn(next); } catch { setError('Astir couldn’t change that setting. Try again.'); }
   }
-  return <section className="settings-section" aria-labelledby="startup-heading">
-    <h2 id="startup-heading">Start with {systemName()}</h2>
-    <label className="checkbox">
-      <input type="checkbox" checked={on ?? false} disabled={on === null} onChange={(e) => void change(e.target.checked)} />
-      Open Astir in the tray when you sign in to {systemName()}
-    </label>
-    <p className="hint">Closing the window keeps Astir in the tray, syncing and reminding. Quit from the tray icon’s menu.</p>
-    {error && <p className="form-error" role="alert">{error}</p>}
-  </section>;
+  return <div className="setting">
+    <div className="setting-text">
+      <h3><label htmlFor="start-at-login">Start with {systemName()}</label></h3>
+      <p className="hint" id="start-at-login-hint">Opens Astir in the tray when you sign in to {systemName()}. Closing the window keeps Astir in the tray, syncing and reminding. Quit from the tray icon’s menu.</p>
+    </div>
+    <div className="setting-control">
+      <input id="start-at-login" type="checkbox" role="switch" className="switch" aria-describedby="start-at-login-hint"
+        checked={on ?? false} disabled={on === null} onChange={(e) => void change(e.target.checked)} />
+    </div>
+    {error && <p className="form-error setting-more" role="alert">{error}</p>}
+  </div>;
 }

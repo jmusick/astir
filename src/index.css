@@ -237,28 +237,51 @@ button.icon.danger, button.quiet.danger, button.danger { color: var(--on-danger)
 .item.past.done > .item-main .title { color: var(--text); text-decoration: none; }
 .item.past:not(.done) > .item-main .title { color: var(--muted); }
 
-/* Settings stays readable in a narrow desktop utility window. */
+/* Settings: a few titled groups of rows, each row a label and hint with its control at the end.
+   The group's title takes a column to the left on a wide screen and sits above its rows otherwise. */
 .settings-screen { max-width: 64rem; }
-.settings-screen h1 { margin: 0 0 .5rem; }
-.settings-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.settings-section h2 { margin: 0 0 .75rem; }
-.settings-section p { margin: 0 0 .75rem; max-width: 70ch; }
-.settings-form { display: grid; gap: 1rem; max-width: 26rem; }
-.settings-form .hint { margin: 0; }
-.devices { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-.devices li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-.devices li > div { display: grid; gap: .25rem; min-width: 0; overflow-wrap: anywhere; }
-.devices li > button { flex-shrink: 0; }
-.devices .hint { margin: 0; color: var(--muted); }
-.this-device { color: var(--muted); font-weight: 600; }
-.danger-zone h2 { color: var(--danger); }
-label.checkbox { display: flex; align-items: center; gap: .75rem; min-height: 44px; font-weight: 600; }
-.theme-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; padding: 0; margin: 1rem 0; border: 0; }
-.theme-option { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: .75rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; min-width: 0; font-weight: 400; }
+.settings-screen h1 { margin: 0 0 1.5rem; }
+.settings-group { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem 2.5rem; padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+.settings-group > h2 { margin: 0; font-size: 1.25rem; line-height: 1.5rem; }
+.settings-rows, .day-settings { display: grid; gap: 0; min-width: 0; }
+/* A row's control drops under its label when the two don't fit side by side. */
+.setting { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; min-width: 0; padding-block: 1rem; border-top: 1px solid var(--rule); }
+.settings-rows > .setting:first-child, .settings-rows > form:first-child > .setting:first-child { padding-top: 0; border-top: 0; }
+.settings-rows .setting:last-child { padding-bottom: 0; }
+.setting-text { flex: 1 1 18rem; min-width: 0; margin: 0; }
+.setting-text h3, label.setting-text { display: block; margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 700; }
+.setting-text h3 label { display: inline; font-weight: inherit; cursor: pointer; }
+.setting .email { font-weight: 400; overflow-wrap: anywhere; }
+.setting .hint { margin: .125rem 0 0; max-width: 62ch; }
+.setting-control { flex: 0 0 auto; display: flex; align-items: center; gap: .5rem; }
+select.setting-control { flex: 0 1 18rem; width: 18rem; min-width: min(12rem, 100%); }
+.setting-more { flex: 1 1 100%; min-width: 0; margin: .25rem 0 0; }
+/* The day form's last row says when changes apply, and offers Save once something changed. */
+.setting-foot { min-height: 44px; box-sizing: content-box; padding-top: .25rem; border-top: 0; }
+.setting-foot .hint { margin: 0; }
+.devices { list-style: none; margin: 0; padding: 0; display: grid; }
+.device-name strong { font-weight: 600; }
+.devices li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-height: 44px; padding-block: .5rem; }
+.devices li + li { border-top: 1px solid var(--rule); }
+.device { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.device .hint { margin: 0; }
+.device-name { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .5rem; }
+.tag { padding: 0 .375rem; border-radius: 4px; font-size: .875rem; font-weight: 700; color: var(--on-highlight); background: var(--highlight); }
+button.quiet.danger-outline { color: var(--danger); border-color: var(--danger); }
+.delete-form { display: grid; gap: 1rem; margin-top: .75rem; padding: 1rem; border: 1px solid var(--danger); border-radius: 4px; }
+.delete-form .field { flex-basis: 13rem; color: var(--text); }
+/* A switch for on/off settings: a native checkbox, so it keeps its keyboard and form behavior. */
+input.switch { appearance: none; position: relative; flex: 0 0 auto; width: 48px; min-width: 48px; height: 28px; min-height: 28px; margin: 8px 0; padding: 0; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; }
+input.switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: var(--muted); }
+input.switch:checked { background: var(--accent); border-color: var(--accent); }
+input.switch:checked::before { left: 23px; background: var(--on-tone); }
+input.switch:disabled { opacity: .55; cursor: default; }
+.theme-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; min-width: 0; margin: .5rem 0 0; padding: 0; border: 0; }
+.theme-option { position: relative; display: flex; flex-direction: column; gap: .375rem; padding: .625rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; min-width: 0; font-weight: 400; }
 .theme-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
 .theme-option:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); background: var(--habit-tint); }
 .theme-option:has(input:focus-visible) { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
-.theme-sample { display: flex; width: 100%; height: 32px; border: 1px solid var(--line); }
+.theme-sample { display: flex; width: 100%; height: 24px; border: 1px solid var(--line); }
 .theme-sample > span { flex: 1; }
 .theme-sample > span:nth-child(1) { background: var(--sample-one); }
 .theme-sample > span:nth-child(2) { background: var(--sample-two); }
@@ -283,6 +306,7 @@ kbd { font: inherit; font-weight: 700; padding: .05rem .4rem; border: 1px solid 
 @media (hover: hover) {
   button:hover:not(:disabled) { filter: brightness(.92); }
   button.quiet:hover, button.icon:hover, nav.views a:hover:not([aria-current]), .settings-link:hover, .theme-option:hover { background: var(--habit-tint); color: var(--text); }
+  button.quiet.danger-outline:hover:not(:disabled) { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
 }
 @media (min-width: 1120px) {
   .history-screen .panels { grid-template-columns: 1fr 1fr; }
@@ -290,9 +314,15 @@ kbd { font: inherit; font-weight: 700; padding: .05rem .4rem; border: 1px solid 
 }
 @media (min-width: 720px) and (max-width: 1119px) {
   .history-screen .panels { grid-template-columns: 1fr 1fr; }
-  .theme-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 879px) {
+  .settings-group { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.5rem; }
 }
 @media (max-width: 719px) {
+  /* The swatch and name say enough on a phone; the eight themes keep to about half a screen. */
+  .theme-option { gap: .25rem; padding: .5rem .625rem; }
+  .theme-sample { height: 16px; }
+  .theme-description { display: none; }
   main.today { padding: .75rem .75rem 1.5rem; }
   main.auth { padding: 2rem 1.25rem; }
   .topbar { gap: .25rem .75rem; padding-bottom: .5rem; }
@@ -320,9 +350,4 @@ kbd { font: inherit; font-weight: 700; padding: .05rem .4rem; border: 1px solid 
   .details { margin-left: 0; }
   .list-screen, .history-screen, .settings-screen { margin-top: 1.75rem; }
   .list-actions { margin-left: 0; }
-  .theme-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .theme-option { padding: .75rem; gap: .4rem; }
-  .settings-section { margin-top: 1.5rem; padding-top: 1.25rem; }
-  .devices li { align-items: flex-start; flex-wrap: wrap; gap: .75rem; }
-  .settings-form { max-width: 100%; }
 }

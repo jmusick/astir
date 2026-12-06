@@ -22,16 +22,18 @@ export default function QuickAddSetting() {
       : `Another app is already using ${shortcutLabel(next)}. Choose a different shortcut.`);
   }
 
-  return <section className="settings-section" aria-labelledby="quick-add-heading">
-    <h2 id="quick-add-heading">Quick add</h2>
-    <p>Press <kbd>{shortcutLabel(status.shortcut)}</kbd> in any app to add a task to today.</p>
-    {status.taken && <p className="form-error" role="alert">Another app is already using {shortcutLabel(status.shortcut)}, so it doesn’t open quick add. Choose a different shortcut.</p>}
-    <p>
+  return <div className="setting">
+    <div className="setting-text">
+      <h3 id="quick-add-heading">Quick add</h3>
+      <p className="hint">Press <kbd>{shortcutLabel(status.shortcut)}</kbd> in any app to add a task to today.</p>
+    </div>
+    <div className="setting-control">
       <button type="button" className="quiet" onClick={() => { setRecording(true); setMessage(''); }} onKeyDown={(e) => void onKeyDown(e)}
-        onBlur={() => setRecording(false)} aria-describedby="quick-add-message">
+        onBlur={() => setRecording(false)} aria-describedby="quick-add-heading quick-add-message">
         {recording ? 'Press the new shortcut…' : 'Change shortcut'}
       </button>
-    </p>
-    <p id="quick-add-message" className="hint" role="status">{recording ? 'Press the keys together, or Esc to cancel.' : message}</p>
-  </section>;
+    </div>
+    {status.taken && <p className="form-error setting-more" role="alert">Another app is already using {shortcutLabel(status.shortcut)}, so it doesn’t open quick add. Choose a different shortcut.</p>}
+    <p id="quick-add-message" className="hint setting-more" role="status">{recording ? 'Press the keys together, or Esc to cancel.' : message}</p>
+  </div>;
 }

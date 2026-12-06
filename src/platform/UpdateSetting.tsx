@@ -15,14 +15,18 @@ export default function UpdateSetting() {
     : phase === 'error' ? 'Could not update Astir. Check your connection and try again.'
     : phase === 'ready' ? 'An update is downloaded and ready to install.' : '';
 
-  return <section className="settings-section" aria-labelledby="updates-heading">
-    <h2 id="updates-heading">App updates</h2>
-    <p>Check for a new version and install it automatically. Astir restarts to finish the update; your tasks are saved.</p>
-    <p><button type="button" className="quiet" disabled={busy || import.meta.env.DEV}
-      aria-describedby="updates-message" onClick={() => void checkForUpdates()}>
-      {phase === 'checking' ? 'Checking…' : phase === 'downloading' ? 'Downloading…'
-        : phase === 'installing' ? 'Updating…' : 'Check for updates'}
-    </button></p>
-    <p id="updates-message" className={phase === 'error' ? 'form-error' : 'hint'} role="status">{message}</p>
-  </section>;
+  return <div className="setting">
+    <div className="setting-text">
+      <h3 id="updates-heading">App updates</h3>
+      <p className="hint">Check for a new version and install it automatically. Astir restarts to finish the update; your tasks are saved.</p>
+    </div>
+    <div className="setting-control">
+      <button type="button" className="quiet" disabled={busy || import.meta.env.DEV}
+        aria-describedby="updates-message" onClick={() => void checkForUpdates()}>
+        {phase === 'checking' ? 'Checking…' : phase === 'downloading' ? 'Downloading…'
+          : phase === 'installing' ? 'Updating…' : 'Check for updates'}
+      </button>
+    </div>
+    <p id="updates-message" className={`setting-more ${phase === 'error' ? 'form-error' : 'hint'}`} role="status">{message}</p>
+  </div>;
 }
