@@ -136,7 +136,7 @@ export default function SettingsScreen({ account, engine, versions, day, save, s
   return <section className="settings-screen" aria-labelledby="settings-heading">
     <h1 id="settings-heading">Settings</h1>
 
-    <AppearanceSetting />
+    <AppearanceSetting save={save} />
 
     <SettingsGroup id="day-heading" title="Your day">
       <DaySettingsForm key={`${upcoming.timeZone} ${upcoming.startHour}`} settings={upcoming} current={pending ? current : null}

@@ -137,3 +137,30 @@ describe('0008_buckets', () => {
     db.close();
   });
 });
+
+describe('0009_settings', () => {
+  it('keeps existing records, revisions, views and triggers while adding settings', () => {
+    const db = new DatabaseSync(':memory:');
+    db.exec('PRAGMA foreign_keys = ON');
+    for (const file of ['0001_accounts.sql', '0002_sync.sql', '0003_day_settings.sql', '0004_dismissals.sql', '0005_device_tokens.sql',
+      '0006_repeating_tasks.sql', '0007_daily_checklists.sql', '0008_buckets.sql']) db.exec(sql(file));
+    db.exec(`INSERT INTO users (id, email, password_hash, created_at) VALUES ('u', 'u@example.test', 'x', 1);
+      INSERT INTO sync_records (user_id, entity, id, edited_at, deleted, data) VALUES
+        ('u', 'item', 'h', 5, 0, '{"kind":"habit","title":"Post","createdDay":"2026-11-16"}'),
+        ('u', 'pool', 'p', 6, 0, '{"itemId":"h","name":"Iron Tide","createdDay":"2026-11-16"}');`);
+    const before = db.prepare('SELECT entity, id, edited_at, deleted, data, revision FROM sync_records ORDER BY revision').all();
+    const insert = (entity: string, id: string, data: unknown) => db.prepare("INSERT INTO sync_records (user_id, entity, id, edited_at, deleted, data) VALUES ('u', ?, ?, 1, 0, ?)")
+      .run(entity, id, JSON.stringify(data));
+    expect(() => insert('setting', 'theme', { theme: 'fern' })).toThrow();
+
+    db.exec(sql('0009_settings.sql'));
+    expect(db.prepare('SELECT entity, id, edited_at, deleted, data, revision FROM sync_records ORDER BY revision').all()).toEqual(before);
+    insert('setting', 'theme', { theme: 'fern' });
+    expect(db.prepare("SELECT revision FROM sync_records WHERE entity = 'setting'").get()?.revision).toBe(3);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM sync_settings').get()?.n).toBe(1);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM sync_pools').get()?.n).toBe(1);
+    expect(() => insert('pick', 'h:2026-11-16:x', { itemId: 'h', day: '2026-11-16', poolId: 'x', slot: 0 })).toThrow(/Invalid record reference/);
+    expect(db.prepare("SELECT name FROM sqlite_master WHERE name LIKE '%_v8'").all()).toEqual([]);
+    db.close();
+  });
+});

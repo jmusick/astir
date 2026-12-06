@@ -1,20 +1,24 @@
 import { useState, useSyncExternalStore } from 'react';
 import { currentTheme, selectTheme, subscribeTheme, themes } from '../appearance/theme';
+import { themeChosen } from '../sync/settings';
+import type { SyncRecord } from '../sync/types';
 import SettingsGroup from './SettingsGroup';
 
-export default function AppearanceSetting() {
+export default function AppearanceSetting({ save }: { save: (records: SyncRecord[]) => void }) {
   const selected = useSyncExternalStore(subscribeTheme, currentTheme);
   const [message, setMessage] = useState('');
   const choose = (theme: typeof themes[number]) => {
     const saved = selectTheme(theme.id);
-    setMessage(saved ? `${theme.name} theme selected.` : `${theme.name} applied. This device blocked saving your choice; allow local storage to keep it after restarting.`);
+    // Synced too, so the account's other devices follow (D77).
+    save(themeChosen(theme.id));
+    setMessage(saved ? `${theme.name} theme selected.` : `${theme.name} applied and synced. This device blocked saving it locally, so it may open in another theme until it syncs.`);
   };
 
   return <SettingsGroup id="appearance-heading" title="Appearance">
     <div className="setting">
       <div className="setting-text">
         <h3 id="theme-heading">Color theme</h3>
-        <p className="hint">Your choice stays on this device and works offline.</p>
+        <p className="hint">Your choice follows your account to every device, and works offline.</p>
       </div>
       <fieldset className="theme-picker setting-more" aria-labelledby="theme-heading">
         {themes.map(theme => <label className="theme-option" key={theme.id} data-palette={theme.id}>

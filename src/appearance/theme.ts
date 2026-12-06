@@ -18,7 +18,8 @@ function preferredTheme(): ThemeId {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'signal';
 }
 
-function savedTheme(): ThemeId | null {
+/** The theme this device saved, or null before an explicit choice. */
+export function savedTheme(): ThemeId | null {
   try {
     const value = localStorage.getItem(THEME_KEY);
     return isTheme(value) ? value : null;

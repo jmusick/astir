@@ -4,6 +4,10 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Your color theme now follows your account. Pick one in Settings and your browsers and the Windows app all switch to it. If you'd already picked one, the first device to update keeps its choice for the rest.
+
 ## [0.20.0] - 2026-12-05
 
 ### Changed

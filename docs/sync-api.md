@@ -30,7 +30,7 @@ The response is `{ "accepted": 1, "serverTime": 1794848400000 }`. `accepted` cou
 
 ### Record envelope and conflicts
 
-- `entity`: `list`, `item`, `schedule`, `completion`, `day`, `dismissal`, `pool` or `pick`.
+- `entity`: `list`, `item`, `schedule`, `completion`, `day`, `dismissal`, `pool`, `pick` or `setting`.
 - List/item `id`: client-generated, 1–128 ASCII letters, digits, hyphens or underscores. UUIDs work. IDs are scoped to account and entity.
 - `editedAt`: nonnegative, safe integer epoch milliseconds, within JavaScript's date range. More than five minutes ahead of server time is clamped to server time. Past timestamps are accepted for long offline gaps.
 - `deleted`: required boolean. A delete may omit `data`; its supplied data is ignored. Existing archive data is retained.
@@ -50,6 +50,7 @@ The latest client edit timestamp wins per record. Equal timestamps keep the firs
 | `dismissal` | `itemId`, nullable `day`, `reminder` (the `HH:mm` time or UTC instant that was dismissed) |
 | `pool` | `itemId`, `name` (required, title rules), `notes` (default empty), `paused` (default false), `position` (default 0), `createdDay` |
 | `pick` | `itemId`, `day`, `poolId`, `slot` (0–100), `extra`, `done`, `skipped` (each default false), nullable `place` and `from` |
+| `setting` | `theme`: a theme name, 1–32 lowercase letters, digits or hyphens starting with a letter |
 
 `position` is finite, with absolute value at most `Number.MAX_SAFE_INTEGER`. Titles must contain non-whitespace text. Text length limits use JavaScript string length (UTF-16 code units). Dates are valid `YYYY-MM-DD` calendar days from year 0001 to 9999.
 
@@ -65,6 +66,7 @@ The latest client edit timestamp wins per record. Equal timestamps keep the firs
 - **Day settings** are the account's time zone and day-start hour (D6). Each version's ID is its **`effectiveDay`**; it governs from that day until a later version takes over. The client writes the first version as `0001-01-01` and later changes effective from the next account reset (D34), so a day is never split or counted twice.
 
 - **Buckets** (D56–D62) need migration `0008_buckets.sql`. A `pool` record is one of a top-level daily task's pool items, with a client ID; a task holds at most 100 live ones. A `pick` records an item picked for a day, with ID **`itemId:day:poolId`**, so two devices picking different items never overwrite each other; its `poolId` must be a pool item of the same task. `done` is its checkmark, `skipped` swaps it out for the day, `extra` marks a "Do another" row and `place` is where it was dragged that day. A missed pick of a task set to roll over is recorded again on each day it's carried, with `from` naming the day it was first missed (D60). A subtask checked on one pick's row is a `completion` with that pick's `poolId` and the day its carry began (`day`), ID **`itemId:day:poolId`**, so each pick row has its own checks and a carried pick keeps them (D55, D59). Picks don't count toward any quota. A schedule's `perDay` is null on versions that predate buckets and keeps the previous version's.
+- **Account settings** (D77) need migration `0009_settings.sql`. A `setting` record's ID is the setting's name; the only one is **`theme`**, the color theme every device applies. The server checks the name's shape, not a list of themes, so a client adding themes needs no server change; clients ignore a theme they don't know. Settings can't be deleted (a tombstone would beat every later choice), so a push that deletes one is rejected.
 - 0008 also requires a habit's subtask to carry its parent's `createdDay`, and stops counting habit subtasks (daily checklist steps) as open items.
 
 Deleting a list, item or schedule does not cascade through sync records. Parents retain their archived data so offline dependent records remain valid. Clients must preserve and reconcile children of archived parents; hiding a parent must not silently discard them. Account deletion, by contrast, cascades through all the account's records. Tombstones and completion history are retained without expiry.

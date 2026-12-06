@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSyncedTheme } from '../appearance/useSyncedTheme';
 import { authApi } from '../authApi';
 import type { Account } from '../authApi';
 import { forgetAccount } from '../rememberedAccount';
@@ -99,6 +100,7 @@ export default function TodayScreen({ account, onSignedOut }: { account: Account
     seeded.current = true;
     void engine?.change(firstDaySettings({ timeZone: deviceTimeZone(), startHour: 0 })).catch(() => undefined);
   }, [engine, synced, versions.length]);
+  useSyncedTheme(snapshot?.records, synced, save);
   const skew = snapshot?.clockSkewMs ?? 0;
   // A list linked by address may not be here until the first sync; offline, what's local is all there is.
   // clockSkewMs is set by the first pull; a failed sync won't bring more soon.

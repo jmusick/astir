@@ -341,3 +341,21 @@ describe('limits and malformed input', () => {
     expect(count()).toBe(0);
   });
 });
+
+describe('account settings', () => {
+  const theme = (value: string, editedAt = NOW) => change('setting', 'theme', { theme: value }, editedAt);
+  it('stores the theme as one record, with the latest edit winning', async () => {
+    expect((await push([theme('midnight')])).status).toBe(200);
+    expect((await push([theme('fern', NOW + 1)])).status).toBe(200);
+    expect((await push([theme('carbon', NOW - 1)])).status).toBe(200);
+    const page = await pull();
+    expect(page.changes.filter((c) => c.entity === 'setting')).toEqual([expect.objectContaining({ id: 'theme', data: { theme: 'fern' } })]);
+  });
+  it('rejects unknown settings, bad names, extra fields and deletes', async () => {
+    for (const c of [change('setting', 'font', { theme: 'fern' }), theme('Fern'), theme(''), theme('a'.repeat(33)),
+      change('setting', 'theme', { theme: 'fern', extra: 1 }), deleted(theme('fern'))]) {
+      expect((await push([c])).status, JSON.stringify(c)).toBe(400);
+    }
+    expect(count()).toBe(0);
+  });
+});

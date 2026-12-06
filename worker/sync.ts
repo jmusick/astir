@@ -3,8 +3,10 @@ import { isAllowedOrigin } from './headers';
 
 export const SYNC_LIMITS = { pool: 100, perDay: 20, lists: 100, openItems: 10_000, subtasks: 100, daySettings: 1_000, title: 500, notes: 20_000, changes: 500, bytes: 1_048_576 } as const;
 const FUTURE_MS = 5 * 60_000;
-type Entity = 'list' | 'item' | 'schedule' | 'completion' | 'day' | 'dismissal' | 'pool' | 'pick';
-const ENTITIES: string[] = ['list', 'item', 'schedule', 'completion', 'day', 'dismissal', 'pool', 'pick'];
+type Entity = 'list' | 'item' | 'schedule' | 'completion' | 'day' | 'dismissal' | 'pool' | 'pick' | 'setting';
+const ENTITIES: string[] = ['list', 'item', 'schedule', 'completion', 'day', 'dismissal', 'pool', 'pick', 'setting'];
+/** Account settings (D77), one record each, keyed by name. */
+const SETTINGS: string[] = ['theme'];
 type Data = Record<string, string | number | boolean | null | number[] | string[]>;
 type Change = { entity: Entity; id: string; editedAt: number; deleted: boolean; data: Data | null };
 type Row = { entity: Entity; id: string; edited_at: number; deleted: number; data: string | null; revision: number };
@@ -91,6 +93,12 @@ function dataOf(entity: Entity, value: unknown): Data {
       // A carried pick's first missed day (D60).
       from: d.from == null ? null : carriedFrom(d.from, d.day as string) };
   }
+  if (entity === 'setting') {
+    // A theme's name, not a closed list, so a client with new themes needs no server change; others keep theirs.
+    fields(d, ['theme']);
+    if (typeof d.theme !== 'string' || !/^[a-z][a-z0-9-]{0,31}$/.test(d.theme)) throw new SyncError('theme must be a theme name.');
+    return { theme: d.theme };
+  }
   if (entity === 'dismissal') {
     fields(d, ['itemId', 'day', 'reminder']);
     return { itemId: id(d.itemId), day: d.day == null ? null : day(d.day), reminder: reminderOf(d.reminder) };
@@ -169,6 +177,11 @@ function changeOf(value: unknown, now: number): Change {
     // Day settings are versioned by the day they take effect (D34), one record per day.
     key = data ? data.effectiveDay as string : day(c.id);
     if (c.id !== key) throw new SyncError('Use the effective day as the ID of day settings.');
+  } else if (entity === 'setting') {
+    // A setting is changed, never deleted: a tombstone would win over every later choice.
+    if (typeof c.id !== 'string' || !SETTINGS.includes(c.id)) throw new SyncError('Unknown setting.');
+    if (c.deleted) throw new SyncError('Settings cannot be deleted.');
+    key = c.id;
   } else key = id(c.id);
   return { entity, id: key, editedAt: c.editedAt > now + FUTURE_MS ? now : c.editedAt, deleted: c.deleted, data };
 }
