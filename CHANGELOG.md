@@ -4,6 +4,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-05
+
 ### Added
 
 - Three new dark themes in Settings → Appearance: Dusk (plum and lavender), Moss (forest and lime) and Obsidian (near-black and ice blue).
@@ -143,7 +145,8 @@ All notable changes to Astir are documented here. The format follows [Keep a Cha
 - Astir has a home at [astir.stonedragonmedia.com](https://astir.stonedragonmedia.com). There's nothing to use yet: the page is a placeholder while the daily list is built.
 - Astir's code is available under the Astir Non-Commercial License: free for personal and non-commercial use.
 
-[Unreleased]: https://github.com/jmusick/astir/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/jmusick/astir/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/jmusick/astir/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/jmusick/astir/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/jmusick/astir/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/jmusick/astir/compare/v0.15.1...v0.16.0
